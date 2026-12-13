@@ -24,7 +24,7 @@ The system addresses information overload in e-commerce by combining a proprieta
 
 ## GRIP Recommendation Engine Architecture
 
-> **Implementation:** The GRIP algorithm is implemented in [`Hybrid_Recommender.py`](Hybrid_Recommender.py) (`HybridRecommender` class).
+> **Implementation:** The GRIP algorithm is implemented in [`Algorytmy_rekomendacyjne_i_tworzenie_danych/Hybrid_Recommender.py`](Algorytmy_rekomendacyjne_i_tworzenie_danych/Hybrid_Recommender.py) (`HybridRecommender` class).
 
 **GRIP** (*Graph-based Representational Item-based Profile-driven*) is a proprietary hybrid algorithm built on a **late fusion** architecture. The system aggregates interaction signals from PostgreSQL (weights: *purchase = 5.0*, *favorite = 3.0*, *rating = 1.0–5.0*) into an optimized **CSR sparse matrix (`scipy.sparse.csr_matrix`)** and runs four specialized predictive modules in parallel:
 
@@ -100,7 +100,7 @@ To simulate a realistic Polish marketplace environment (based on the *E-commerce
 
 ## Repository Structure
 
-- [`Hybrid_Recommender.py`](Hybrid_Recommender.py) – Core implementation of the **GRIP** hybrid recommendation engine (`HybridRecommender` class), including evaluation metrics and Top-N inference.
+- [`Algorytmy_rekomendacyjne_i_tworzenie_danych/Hybrid_Recommender.py`](Algorytmy_rekomendacyjne_i_tworzenie_danych/Hybrid_Recommender.py) – Core implementation of the **GRIP** hybrid recommendation engine (`HybridRecommender` class), including evaluation metrics and Top-N inference.
 - [`app.py`](app.py) – Main Flask REST API microservice integrating the GRIP engine (`/api/recommend/<user_id>`) and the LLM Conversational Assistant (`/api/chat`).
 - [`recommender_api.py`](recommender_api.py) – Standalone Flask API serving only the GRIP recommendation engine.
 - [`bot_config.py`](bot_config.py) – System prompt and Tool Calling function schemas for the LLM assistant.
@@ -142,7 +142,7 @@ python -m spacy download en_core_web_sm
 ```
 
 ### 4. Configuration
-Before running, configure your PostgreSQL credentials (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`, `DB_SCHEMA`) in `database.py` and `Hybrid_Recommender.py`, as well as your GroqCloud API key in `app.py` (storing credentials in environment variables via `.env` is recommended).
+Before running, configure your PostgreSQL credentials (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`, `DB_SCHEMA`) in `database.py` and `Algorytmy_rekomendacyjne_i_tworzenie_danych/Hybrid_Recommender.py`, as well as your GroqCloud API key in `app.py` (storing credentials in environment variables via `.env` is recommended).
 
 ### 5. Run the Microservice
 Start the main API server (loads the **GRIP** engine into RAM and exposes both endpoints on port `5000`):
@@ -176,7 +176,7 @@ curl -X POST [http://127.0.0.1:5000/api/chat](http://127.0.0.1:5000/api/chat) \
   ```
 - **GRIP model evaluation (RMSE, MAE, Recall@10, NDCG@10):**
   ```bash
-  python Hybrid_Recommender.py
+  python Algorytmy_rekomendacyjne_i_tworzenie_danych/Hybrid_Recommender.py
   ```
 - **Data migration and CLIP image validation pipeline:**
   ```bash
