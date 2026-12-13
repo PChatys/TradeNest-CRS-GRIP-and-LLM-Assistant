@@ -9,13 +9,13 @@
 
 **TradeNest AI** is an independent **CRS (Conversational Recommender System)** microservice developed as an AI extension for the **TradeNest** marketplace platform ([Tradnes_Engineering_Project_Official](https://github.com/PChatys/Tradnes_Engineering_Project_Official)).
 
-The system addresses information overload in e-commerce by combining a proprietary hybrid recommendation engine (**GRIP**) with a conversational assistant powered by Large Language Models (**LLM**) and a **Tool Calling** architecture. The module is decoupled from the main web application and exposed as a lightweight REST API microservice (Flask) sharing a relational **PostgreSQL** database.
+The system addresses information overload in e-commerce by combining a proprietary hybrid recommendation engine (**GRIP** – *Graph-based Representational Item-based Profile-driven*) with a conversational assistant powered by Large Language Models (**LLM**) and a **Tool Calling** architecture. The module is decoupled from the main web application and exposed as a lightweight REST API microservice (Flask) sharing a relational **PostgreSQL** database.
 
 ---
 
 ## Key Engineering & Research Achievements
 
-- **Scientific Publication (KES 2026):** The proprietary **GRIP** hybrid algorithm was accepted and presented at the international *KES 2026* conference (currently in publication in *Procedia Computer Science*).
+- **Scientific Publication (KES 2026):** The proprietary **GRIP** (*Graph-based Representational Item-based Profile-driven*) hybrid algorithm was accepted and presented at the international *KES 2026* conference (currently in publication in *Procedia Computer Science*).
 - **Nearly 100% Ranking Quality Improvement:** In comparative evaluation on an interaction graph of **8,804 nodes and 550,791 edges**, GRIP achieved **NDCG@10 = 0.162** (compared to 0.085 for IBCF and 0.075 for LightGCN) and doubled sensitivity (**Recall@10 = 0.044**).
 - **Low-Latency Architecture:** Pre-loading trained sparse matrices (CSR) and graph structures into RAM at Flask server startup removes disk I/O overhead, while delegating LLM inference to cloud-based LPU units (**GroqCloud**) eliminates local VRAM hardware bottlenecks.
 - **Controller-Level Security:** Dynamic schema filtering (*Role-Based Tool Filtering*) for unauthenticated sessions (`guest`) and two-stage HTTP request validation (100% pass rate across 5 automated test scenarios T01–T05).
@@ -196,7 +196,7 @@ curl -X POST [http://127.0.0.1:5000/api/chat](http://127.0.0.1:5000/api/chat) \
 This project was developed collaboratively as part of a Master's thesis at **Gdynia Maritime University** under the supervision of **dr hab. Ewa Ratajczak-Ropel**.
 
 - **Patryk Chatys** *(Author & System Architect)*
-  - Designed the architecture and core logic of the proprietary **GRIP** hybrid engine (late fusion concept, masking and normalization pipeline, Gaussian profiling module for user budget and product condition, and cold-start handling).
+  - Designed the architecture and core logic of the proprietary **GRIP** (*Graph-based Representational Item-based Profile-driven*) hybrid engine (late fusion concept, masking and normalization pipeline, Gaussian profiling module for user budget and product condition, and cold-start handling).
   - Designed the architecture of the **conversational assistant (Chatbot)** module based on a **Tool Calling** loop, external API integration (GroqCloud LPU), and *Role-Based Tool Filtering*.
   - Independently implemented graph-based and neural baseline models (**Personalized PageRank**, **LightGCN**) and developed the theoretical foundations of recommender systems.
   - Conducted experimental research, fusion weight calibration, hyperparameter tuning, and comprehensive model validation.
