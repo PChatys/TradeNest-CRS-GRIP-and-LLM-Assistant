@@ -24,7 +24,7 @@ The system addresses information overload in e-commerce by combining a proprieta
 
 ## GRIP Recommendation Engine Architecture
 
-> **Implementation:** The GRIP algorithm is implemented in [`Algorytmy_rekomendacyjne_i_tworzenie_danych/Hybrid_Recommender.py`](Algorytmy_rekomendacyjne_i_tworzenie_danych/Hybrid_Recommender.py) (`HybridRecommender` class).
+> **Implementation:** The GRIP algorithm is implemented in [`MarketPlace_X/ChatBotAI_rekomendacje/Hybrid_Recommender.py`](MarketPlace_X/ChatBotAI_rekomendacje/Hybrid_Recommender.py) (production API version) and [`Algorytmy_rekomendacyjne_i_tworzenie_danych/Hybrid_Recommender.py`](Algorytmy_rekomendacyjne_i_tworzenie_danych/Hybrid_Recommender.py) (full offline evaluation and research version).
 
 **GRIP** (*Graph-based Representational Item-based Profile-driven*) is a proprietary hybrid algorithm built on a **late fusion** architecture. The system aggregates interaction signals from PostgreSQL (weights: *purchase = 5.0*, *favorite = 3.0*, *rating = 1.0–5.0*) into an optimized **CSR sparse matrix (`scipy.sparse.csr_matrix`)** and runs four specialized predictive modules in parallel:
 
@@ -100,13 +100,16 @@ To simulate a realistic Polish marketplace environment (based on the *E-commerce
 
 ## Repository Structure
 
-- [`Algorytmy_rekomendacyjne_i_tworzenie_danych/Hybrid_Recommender.py`](Algorytmy_rekomendacyjne_i_tworzenie_danych/Hybrid_Recommender.py) – Core implementation of the **GRIP** hybrid recommendation engine (`HybridRecommender` class), including evaluation metrics and Top-N inference.
-- [`app.py`](app.py) – Main Flask REST API microservice integrating the GRIP engine (`/api/recommend/<user_id>`) and the LLM Conversational Assistant (`/api/chat`).
-- [`recommender_api.py`](recommender_api.py) – Standalone Flask API serving only the GRIP recommendation engine.
-- [`bot_config.py`](bot_config.py) – System prompt and Tool Calling function schemas for the LLM assistant.
-- [`database.py`](database.py) – Parameterized PostgreSQL queries for order status lookup and product search.
-- [`new_import_and_api_Ai_photo_generate.py`](new_import_and_api_Ai_photo_generate.py) – Cascading ETL pipeline and CLIP-based product image validation.
-- [`test_chatbot.py`](test_chatbot.py) – Automated functional and latency test suite (scenarios T01–T05).
+### Production Microservice (`MarketPlace_X/ChatBotAI_rekomendacje/`)
+- [`MarketPlace_X/ChatBotAI_rekomendacje/app.py`](MarketPlace_X/ChatBotAI_rekomendacje/app.py) – Main Flask REST API microservice integrating the GRIP engine (`/api/recommend/<user_id>`) and the LLM Conversational Assistant (`/api/chat`).
+- [`MarketPlace_X/ChatBotAI_rekomendacje/Hybrid_Recommender.py`](MarketPlace_X/ChatBotAI_rekomendacje/Hybrid_Recommender.py) – Production API implementation of the **GRIP** hybrid recommendation engine (`HybridRecommender` class).
+- [`MarketPlace_X/ChatBotAI_rekomendacje/bot_config.py`](MarketPlace_X/ChatBotAI_rekomendacje/bot_config.py) – System prompt and Tool Calling function schemas for the LLM assistant.
+- [`MarketPlace_X/ChatBotAI_rekomendacje/database.py`](MarketPlace_X/ChatBotAI_rekomendacje/database.py) – Parameterized PostgreSQL queries for order status lookup and product search.
+- [`MarketPlace_X/ChatBotAI_rekomendacje/test_chatbot.py`](MarketPlace_X/ChatBotAI_rekomendacje/test_chatbot.py) – Automated functional and latency test suite (scenarios T01–T05).
+
+### Offline Research, Evaluation & ETL (`Algorytmy_rekomendacyjne_i_tworzenie_danych/`)
+- [`Algorytmy_rekomendacyjne_i_tworzenie_danych/Hybrid_Recommender.py`](Algorytmy_rekomendacyjne_i_tworzenie_danych/Hybrid_Recommender.py) – Full experimental implementation of GRIP including offline metric evaluation (`RMSE`, `MAE`, `Recall@10`, `NDCG@10`).
+- [`Algorytmy_rekomendacyjne_i_tworzenie_danych/`](Algorytmy_rekomendacyjne_i_tworzenie_danych/) – Scripts for baseline recommendation models (IBCF, PPR, LightGCN), data augmentation, and CLIP-based product image validation.
 
 ---
 
@@ -135,24 +138,20 @@ source venv/bin/activate
 pip install flask flask-cors psycopg2-binary pandas numpy scipy scikit-learn networkx openai requests tqdm
 ```
 
-*(Optional – required only for the data augmentation and CLIP image validation pipeline)*:
+*(Optional – required only for the offline data augmentation and CLIP image validation pipeline)*:
 ```bash
 pip install torch transformers pillow spacy wordninja ddgs
 python -m spacy download en_core_web_sm
 ```
 
 ### 4. Configuration
-Before running, configure your PostgreSQL credentials (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`, `DB_SCHEMA`) in `database.py` and `Algorytmy_rekomendacyjne_i_tworzenie_danych/Hybrid_Recommender.py`, as well as your GroqCloud API key in `app.py` (storing credentials in environment variables via `.env` is recommended).
+Before running, configure your PostgreSQL credentials (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`, `DB_SCHEMA`) in `MarketPlace_X/ChatBotAI_rekomendacje/database.py` and `MarketPlace_X/ChatBotAI_rekomendacje/Hybrid_Recommender.py`, as well as your GroqCloud API key in `MarketPlace_X/ChatBotAI_rekomendacje/app.py` (storing credentials in environment variables via `.env` is recommended).
 
 ### 5. Run the Microservice
-Start the main API server (loads the **GRIP** engine into RAM and exposes both endpoints on port `5000`):
+Navigate to the microservice directory and start the Flask API server (loads the **GRIP** engine into RAM and exposes both endpoints on port `5000`):
 ```bash
+cd MarketPlace_X/ChatBotAI_rekomendacje
 python app.py
-```
-
-Alternatively, run only the recommendation module (without the chatbot):
-```bash
-python recommender_api.py
 ```
 
 ### 6. Example API Requests
@@ -169,18 +168,14 @@ curl -X POST [http://127.0.0.1:5000/api/chat](http://127.0.0.1:5000/api/chat) \
   -d '{"user_id": "14911", "message": "Co możesz mi polecić na podstawie moich wcześniejszych zakupów?"}'
 ```
 
-### 7. Testing & Utility Scripts
+### 7. Testing & Evaluation Scripts
 - **Chatbot functional and latency tests (scenarios T01–T05):**
   ```bash
-  python test_chatbot.py
+  python MarketPlace_X/ChatBotAI_rekomendacje/test_chatbot.py
   ```
-- **GRIP model evaluation (RMSE, MAE, Recall@10, NDCG@10):**
+- **GRIP offline model evaluation (RMSE, MAE, Recall@10, NDCG@10):**
   ```bash
   python Algorytmy_rekomendacyjne_i_tworzenie_danych/Hybrid_Recommender.py
-  ```
-- **Data migration and CLIP image validation pipeline:**
-  ```bash
-  python new_import_and_api_Ai_photo_generate.py
   ```
 
 ---
