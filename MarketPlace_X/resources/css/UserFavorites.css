@@ -1,0 +1,45 @@
+.user-favorites-container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 20px auto;
+    color: #eeeeee;
+}
+
+.user-favorites-container h1 {
+    font-size: 26px;
+    padding: 10px;
+}
+
+.user-favorites {
+    max-width: 1400px;
+    margin: auto;
+    padding: 20px;
+    background-color: #222831;
+    border-radius: 10px;
+}
+
+.user-favorites-grid .cart-icon-container {
+    margin-top: 350px;
+    margin-left: 220px;
+}
+
+.user-favorites-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 10px;
+}
+
+.error {
+    text-align: center;
+    font-size: 18px;
+}
+
+@media (max-width: 768px) {
+    .user-favorites {
+        width: 100%;
+        border-radius: 0;
+    }
+    .user-favorites-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

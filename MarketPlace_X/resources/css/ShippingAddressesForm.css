@@ -1,0 +1,42 @@
+.addresses-title {
+    font-size: 1.1rem;
+    color: #eeeeee;
+    margin-bottom: 1rem;
+}
+
+.addresses-list {
+    display: flex;
+    justify-content: left;
+    flex-wrap: wrap;
+    color: #eeeeee;
+}
+
+.address-card {
+    background-color: #393e46;
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 0.5rem;
+    width: 30%;
+    position: relative;
+    color: #eeeeee;
+    cursor: default;
+}
+
+.address-buttons {
+    display: none;
+}
+
+.edit-address-button {
+    background-color: #31363f;
+    color: #eeeeee;
+    padding: 5px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+.edit-address-button:hover {
+    background-color: #76abae;
+}

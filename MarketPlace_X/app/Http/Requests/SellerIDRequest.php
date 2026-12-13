@@ -1,0 +1,76 @@
+<?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Http\Exceptions\HttpResponseException;
+use Illuminate\Support\Facades\Auth;
+
+class SellerIDRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    /*
+     public function authorize(): bool
+     {
+        $user = Auth::user(); // Pobranie zalogowanego użytkownika
+        $userIdFromRequest = $this->input('user_id'); // Pobranie user_id z żądania JSON
+    
+        return $user && $user->seller && $user->id == $userIdFromRequest;
+     }
+    */  
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
+     */
+    public function rules(): array
+    {
+        // Retrieve the user type from the request data
+        
+        // Base validation rules
+        $rules = [
+            
+            'seller_id' => 'required|integer|exists:sellers,seller_id',
+            
+        ];
+        return $rules;
+    }
+
+    public function failedValidation(Validator $validator)
+    {
+        $errors = $validator->errors();
+        $response = response()->json([
+            'success' => false,
+            'message' => 'Błąd walidacji danych!',
+            'data' => $errors
+        ]);
+    
+       
+        $responseContent = json_encode([
+            'success' => false,
+            'message' => 'Błąd walidacji danych!',
+            'data' => $errors
+        ], JSON_UNESCAPED_UNICODE);
+    
+        throw new HttpResponseException(response($responseContent, 422, [
+            'Content-Type' => 'application/json; charset=utf-8'
+        ]));
+    }
+    public function messages()
+    {
+        
+        $rules= [
+            
+            'seller_id.required' => 'Pole seller_id jest wymagane!',
+            'seller_id.integer' => 'Pole seller_id musi być liczbą!',
+            'seller_id.exists' => 'Sprzedawca o podanym ID nie istnieje!',
+            
+
+        ];
+        return $rules;
+    }
+}

@@ -1,0 +1,409 @@
+/* --------------------------------AdminNavbar -------------------------------- */
+.admin-nav {
+    padding: 10px 20px;
+    background-color: #222831;
+    color: #eeeeee;
+    height: 100px;
+    display: flex;
+    vertical-align: middle;
+    justify-content: center;
+}
+
+.admin-nav-content {
+    max-width: 1400px;
+    margin: auto;
+    display: flex;
+    width: 100%;
+    position: relative;
+}
+
+.admin-nav .content-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-grow: 1;
+}
+
+.admin-nav .logo-image {
+    width: 150px;
+}
+
+.admin-nav .nav-links {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.admin-nav .nav-links-container {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.admin-nav .auth-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.admin-nav .nav-button {
+    background-color: transparent;
+    color: #eeeeee;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin-nav .nav-button:hover {
+    background-color: #2d3748;
+    color: #a0aec0;
+}
+
+.admin-nav .mobile-menu-button {
+    display: none;
+    background: none;
+    border: none;
+    color: #eeeeee;
+    font-size: 1.5em;
+    cursor: pointer;
+    margin-left: auto;
+    width: 25px;
+}
+
+.admin-nav .user-button {
+    display: flex;
+    align-items: center;
+}
+
+.admin-nav .dropdown-arrow {
+    margin-left: 5px;
+    height: 12px;
+    width: 12px;
+}
+
+.admin-nav .user-dropdown-mobile {
+    display: none;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .admin-nav .logo-image {
+        width: 100px;
+    }
+
+    .admin-nav .auth-buttons {
+        flex-direction: column;
+    }
+
+    .admin-nav .user-dropdown-mobile {
+        display: block;
+    }
+
+    .admin-nav .nav-links-container {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background-color: #1a202c;
+        position: absolute;
+        top: 60px;
+        left: 0;
+        z-index: 1000;
+    }
+
+    .admin-nav .nav-links-container.active {
+        display: flex;
+    }
+
+    .admin-nav .mobile-menu-button {
+        display: block;
+    }
+}
+
+/* -------------------------------- admin-panel -------------------------------- */
+.admin-panel {
+    display: flex;
+    flex-direction: row;
+}
+
+.admin-panel .list-selector {
+    max-width: 300px;
+    width: 100%;
+    margin-left: 20px;
+    color: #eeeeee;
+    margin-top: 40px;
+    padding: 20px;
+    background-color: #222831;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    text-align: left;
+    gap: 2px;
+    height: fit-content;
+}
+
+.admin-panel .tree-view {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.admin-panel .tree-view > li {
+    margin: 10px 0;
+}
+
+.admin-panel .tree-view ul {
+    margin-left: 20px;
+}
+
+.admin-panel .tree-view button.active {
+    font-weight: bold;
+    color: #007bff;
+}
+
+.admin-panel .table-container {
+    margin: 40px 20px 20px;
+    padding: 10px;
+    border-radius: 8px;
+    background-color: #222831;
+    color: #eeeeee;
+    max-width: 1800px;
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-panel .table-container h2 {
+    font-weight: bold;
+    padding: 10px;
+}
+
+.admin-panel .mainTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.admin-panel .mainTable thead {
+    background-color: #31363f;
+    cursor: pointer;
+}
+
+.admin-panel .mainTable th,
+.admin-panel .mainTable td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    cursor: pointer;
+}
+
+.admin-panel .mainTable td {
+    font-size: 12px;
+}
+
+.admin-panel .mainTable th {
+    font-weight: bold;
+    position: relative;
+}
+
+.admin-panel .flex {
+    display: flex;
+}
+.admin-panel .description-id {
+    font-size: 10px;
+    color: #eeeeee98;
+    margin-left: 5px;
+}
+
+.admin-panel .mainTable th:hover .dropdown {
+    display: block;
+}
+
+/* .admin-panel tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+} */
+
+.admin-panel .mainTable tbody tr:hover {
+    background-color: #31363f;
+}
+
+.admin-panel .dropdown,
+.admin-panel .dropdown-overlay {
+    position: absolute;
+    background-color: #222831;
+    border: 1px solid #ccc;
+    padding: 10px;
+    z-index: 10;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.admin-panel label {
+    display: inline-flex;
+    margin: 5px 0;
+    align-items: center;
+}
+
+.admin-panel input[type="checkbox"] {
+    margin-right: 5px;
+}
+
+.admin-panel input[type="text"] {
+    color: black;
+}
+
+.admin-panel .del-button {
+    background-color: red;
+    padding: 4px 8px;
+    margin: 10px 0 20px;
+}
+
+.admin-panel .edit-button,
+.admin-panel .block-button {
+    background-color: #1a1f26;
+    padding: 4px 8px;
+    margin-left: 5px;
+}
+
+.admin-panel button:hover {
+    opacity: 0.8;
+}
+
+.admin-panel .productsList-image-container {
+    width: 40px;
+    height: 40px;
+    background-color: #e3e3e3;
+    display: flex;
+    justify-items: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.admin-panel .productsList-image-container .product-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.admin-panel .user-row.expanded {
+    background-color: #1c2128;
+}
+
+.admin-panel .user-row.expanded.one td {
+    border: none;
+}
+
+.admin-panel .user-row.expanded td {
+    border-bottom: 1px solid #ddd;
+}
+
+.admin-panel .user-row.expanded:hover,
+.admin-panel .user-row.expanded.one:hover {
+    background-color: transparent;
+}
+
+.admin-panel .user-row.expanded .orderedProductsTable {
+    margin-bottom: 15px;
+}
+
+.user-row.blocked {
+    background-color: #ff000059;
+    color: #eeeeeec4;
+}
+
+.user-row.blocked:hover {
+    background-color: #ff000034;
+}
+
+.admin-panel .table-container .productsList-productRow {
+    height: 40px;
+}
+
+.admin-panel .table-container .productsList-productRow td {
+    height: 40px;
+    max-height: 40px;
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+    padding-right: 3px;
+}
+
+.admin-panel .admin-add-form {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 20px;
+    background: transparent;
+}
+
+.admin-panel .admin-add-form table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+}
+
+.admin-panel .admin-add-form table > :nth-child(2) {
+    margin-top: 10px;
+}
+
+.admin-panel .admin-add-form table tr {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.admin-panel .admin-add-form table td {
+    padding: 0;
+}
+
+.admin-panel .admin-add-form input,
+.admin-panel .admin-add-form select {
+    background: transparent;
+    font-size: 10px;
+    color: #eeeeee;
+    padding: 3px 5px;
+}
+
+.admin-panel .admin-add-form select option {
+    background-color: #222831;
+}
+
+@media (max-width: 768px) {
+    .admin-panel {
+        flex-direction: column;
+    }
+
+    .admin-panel .list-selector {
+        max-width: none;
+        width: 100%;
+        margin-left: 0;
+        margin-top: 20px;
+        padding: 20px;
+        background-color: #222831;
+        border-radius: 0;
+    }
+
+    .admin-panel .table-container {
+        margin: 20px 0 20px;
+        padding: 10px;
+        border-radius: 0;
+    }
+
+    .admin-panel th,
+    .admin-panel td {
+        padding: 5px 2px;
+    }
+
+    .admin-panel th {
+        font-size: 12px;
+    }
+
+    .admin-panel td {
+        font-size: 10px;
+    }
+}

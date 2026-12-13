@@ -1,0 +1,159 @@
+.footer {
+    background-color: #222831;
+    color: #eeeeee;
+    padding: 40px 20px;
+    position: relative;
+    margin-top: 100px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-left {
+    flex: 1;
+    text-align: center;
+}
+
+.footer-middle {
+    flex: 2;
+    display: flex;
+    justify-content: space-around;
+}
+
+.footer-right {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+}
+
+.footer-logo {
+    max-width: 200px;
+}
+
+.footer-icon {
+    max-width: 120px;
+    margin-left: 45px;
+}
+
+.footer-links,
+.footer-contact,
+.footer-socials {
+    flex-direction: column;
+    margin: 0 5px;
+}
+
+.footer-links ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #eeeeee;
+    text-decoration: none;
+}
+
+.footer-contact p,
+.footer-socials p {
+    margin: 0;
+}
+
+.footer-socials .social-icons a {
+    margin-right: 10px;
+    color: #eeeeee;
+    font-size: 1.5rem;
+}
+
+.footer-socials .social-icons a:hover {
+    color: #76abae;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #393e46;
+}
+
+.footer-bottom a {
+    color: #eeeeee;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+.footer-bottom a:hover {
+    color: #76abae;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-middle {
+        flex-direction: column;
+        align-items: center;
+        margin-top: 20px;
+    }
+
+    .footer-left,
+    .footer-right {
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+
+    .footer-right {
+        justify-content: center;
+        align-items: center;
+    }
+
+    .footer-socials .social-icons a {
+        margin: 0 15px;
+        font-size: 1.8rem;
+    }
+
+    .footer-socials {
+        margin-top: 10px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    .footer-logo {
+        max-width: 180px;
+    }
+
+    .footer-contact p {
+        text-align: center;
+    }
+
+    .footer-socials {
+        text-align: center;
+    }
+
+    .footer-links ul {
+        padding: 0;
+        text-align: center;
+    }
+
+    .footer-links li {
+        display: inline-block;
+        margin-right: 10px;
+    }
+
+    .footer-links li:last-child {
+        margin-right: 0;
+    }
+}

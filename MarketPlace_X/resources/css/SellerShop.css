@@ -1,0 +1,344 @@
+/* -------------------- seller-shop-container -------------------- */
+.seller-shop-container {
+    display: flex;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.seller-shop-container.row {
+    display: block; /* Resetuje flexbox */
+    flex: none;
+    align-self: auto;
+    justify-content: normal;
+    align-items: normal;
+}
+
+.seller-shop-container .searchTerm-container {
+    width: 100%;
+    color: #eeeeee;
+    padding: 20px;
+    margin: 0;
+    margin-top: 10px;
+}
+
+.seller-shop-container .searchTerm-container span {
+    color: #eeeeee95;
+}
+
+.seller-search-container {
+    max-width: 1400px;
+    min-width: 50px;
+    width: 100%;
+    margin: 10px auto;
+    position: relative;
+}
+
+.seller-search-container .search-input {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-bottom: 1px solid #eeeeee54;
+    background-color: transparent;
+    color: #eeeeee;
+    outline: none;
+}
+
+.seller-search-container .search-input:focus {
+    outline: none;
+    border-color: #cccccc;
+}
+
+.seller-search-container .clear-search {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+    color: white;
+}
+
+/* -------------------- side-panel-container -------------------- */
+.side-panel-container {
+    width: 320px;
+    margin-right: 20px;
+}
+
+.seller-filters {
+    background-color: #222831;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    color: #eeeeee;
+}
+
+.seller-filters p {
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.seller-filters h3 {
+    cursor: pointer;
+    padding: 5px 0;
+}
+
+.seller-filters h3:hover {
+    color: #eeeeeeb6;
+}
+
+.seller-rating {
+    background-color: #222831;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 20px;
+    color: #eeeeee;
+    max-height: 300px;
+}
+
+.seller-rating p {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.opinions-button {
+    background-color: #31363f;
+    color: #eeeeee;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.opinions-button:hover {
+    background-color: #76abae;
+}
+
+.stars-container {
+    display: flex;
+    justify-content: center;
+    margin: 10px 0;
+}
+
+.star-row {
+    display: flex;
+    justify-content: space-between;
+}
+
+.star {
+    font-size: 15px;
+    color: #e0e0e0;
+    margin: 0 5px;
+}
+
+.star.filled {
+    color: #ffcc00;
+}
+
+.rating-distribution {
+    margin-bottom: 20px;
+}
+
+/* -------------------- products-page -------------------- */
+.seller-shop-container .products-page {
+    width: 100%;
+    padding: 20px;
+    background-color: #222831;
+    border-radius: 10px;
+}
+
+.products-page-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.products-page-top > :nth-child(1) {
+    color: #eeeeee;
+    width: 30px;
+    height: 30px;
+    margin-left: 10px;
+}
+
+.products-page-top > :nth-child(1) .fa-icon {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.products-page-top > :nth-child(2) {
+    flex: 1;
+    text-align: center;
+}
+
+.products-page-top > :nth-child(3) {
+    text-align: right;
+}
+
+/* -------------------- product-grid -------------------- */
+.products-page .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 0.6fr));
+    gap: 10px;
+}
+
+.products-page .product-list {
+    display: block;
+}
+
+/* -------------------- SellerShopNav -------------------- */
+
+.SellerShop-nav {
+    max-width: 1400px;
+    height: 100px;
+    color: #eeeeee;
+    margin: 20px auto;
+    margin-bottom: 40px;
+    border-bottom: 1px solid #393e46;
+}
+
+.SellerShop-nav-content {
+    display: flex;
+    max-width: 1200px;
+    width: 100%;
+    margin: auto;
+    height: 100%;
+    align-items: center;
+}
+
+.SellerShop-nav-content p {
+    text-wrap: nowrap;
+}
+
+.SellerShop-nav-content p:nth-child(1) {
+    font-size: 25px;
+    font-weight: bolder;
+    margin-left: 5px;
+}
+
+.SellerShop-nav-content p:nth-child(2) {
+    font-size: 13px;
+    margin-left: 8px;
+    margin-bottom: 5px;
+    color: #eeeeeeaf;
+}
+
+.SellerShop-nav-links {
+    margin-top: 10px;
+    margin-left: 40px;
+}
+
+.SellerShop-link {
+    margin-right: 20px;
+}
+.SellerShop-link:hover {
+    color: rgb(178, 178, 178);
+}
+
+/* ---------------------- Seller Opinions Section ---------------------- */
+/* Main container for the opinions section */
+.opinions-container {
+    margin: auto;
+    background-color: #222831;
+    border-radius: 10px;
+    padding: 20px;
+    max-width: 1400px;
+    width: 100%;
+}
+
+/* Heading for the opinions section */
+.opinions-container h1 {
+    font-size: 22px;
+    margin-bottom: 20px;
+    color: #eeeeee;
+}
+
+/* Styles for the rating form */
+.rating-form {
+    background-color: #222831;
+    color: #eeeeee;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.rating-form-title {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.rating-form-group {
+    margin-bottom: 15px;
+}
+
+.rating-form-label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #eeeeee;
+}
+
+.rating-form-input,
+.rating-form-textarea {
+    width: 100%;
+    padding: 8px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.rating-form-textarea {
+    min-height: 80px;
+    resize: vertical;
+    color: black;
+}
+
+.submit-rating-button {
+    background-color: #31363f;
+    color: #eeeeee;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.submit-rating-button:hover {
+    background-color: #76abae;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    /* Adjust layout for mobile devices */
+    .seller-shop-container {
+        flex-direction: column; /* Stack vertically */
+    }
+
+    .seller-filters {
+        border-radius: 0;
+    }
+
+    .seller-rating {
+        max-width: 260px;
+        margin: auto;
+    }
+
+    .side-panel-container {
+        width: 100%; /* Full width for mobile */
+        margin-bottom: 20px; /* Add space between panels */
+    }
+
+    .seller-shop-container .products-page {
+        width: 100%;
+        border-radius: 0;
+    }
+
+    .seller-shop-container .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

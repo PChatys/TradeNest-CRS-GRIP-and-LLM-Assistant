@@ -1,0 +1,40 @@
+/* Styles for ratings list */
+.ratings-list {
+    list-style-type: none;
+    padding: 0;
+}
+
+.rating-item {
+    border-bottom: 1px solid #eeeeee;
+    padding: 10px 0;
+}
+
+.rating-item p {
+    margin: 0;
+}
+
+/* Rating header styles */
+.rating-header {
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.rating-meta {
+    font-size: 12px;
+    color: #eeeeee;
+}
+
+.rating-content {
+    font-size: 14px;
+    font-weight: bold;
+    color: #eeeeee;
+}
+
+/* Message for no ratings */
+.no-ratings-message {
+    text-align: center;
+    font-size: 16px;
+    color: #959595;
+}

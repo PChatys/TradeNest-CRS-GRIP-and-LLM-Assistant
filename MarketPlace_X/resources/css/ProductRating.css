@@ -1,0 +1,43 @@
+.star-rating {
+    display: flex;
+    align-items: center;
+}
+
+.star {
+    font-size: 16px;
+    color: #f5c518; /* Gold color */
+    margin-right: 1px;
+}
+
+.star.full {
+    color: #f5c518;
+}
+
+.star.half {
+    color: #f5c518;
+    position: relative;
+}
+
+.star.empty {
+    color: #ccc; /* Grey for empty stars */
+}
+
+.product-rating {
+    display: flex;
+    width: fit-content;
+}
+.product-rating p {
+    color: #a1a1a1;
+    align-items: center;
+    margin: 0;
+    margin-right: 5px;
+}
+
+.product-rating p:nth-child(1),
+.product-rating p:nth-child(3) {
+    padding-top: 2px;
+}
+
+.product-rating p:nth-child(3):hover {
+    color: #c5c5c5;
+}

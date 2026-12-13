@@ -1,0 +1,61 @@
+"group_category_id","main_category_id","name","created_at","updated_at"
+1,1,"Telefony i akcesoria",NULL,NULL
+2,1,"Komputery",NULL,NULL
+3,1,"AGD",NULL,NULL
+4,1,"Fotografia i kamery",NULL,NULL
+5,1,"Konsole",NULL,NULL
+6,1,"Telewizory i akcesoria",NULL,NULL
+7,1,"Inne",NULL,NULL
+8,2,"Odzież męska",NULL,NULL
+9,2,"Odzież damska",NULL,NULL
+10,2,"Odzież dziecięca",NULL,NULL
+11,2,"Inne",NULL,NULL
+12,3,"Wyposażenie wnętrz",NULL,NULL
+13,3,"Narzędzia",NULL,NULL
+14,3,"Oświetlenie",NULL,NULL
+15,3,"Ogród",NULL,NULL
+16,3,"Inne",NULL,NULL
+17,4,"Zabawki",NULL,NULL
+18,4,"Wózki i foteliki",NULL,NULL
+19,4,"Artykuły szkolne",NULL,NULL
+20,4,"Zdrowie i higiena",NULL,NULL
+21,4,"Inne",NULL,NULL
+22,5,"Rowery i hulajnogi",NULL,NULL
+23,5,"Turystyka i camping",NULL,NULL
+24,5,"Bieganie",NULL,NULL
+25,5,"Sporty walki",NULL,NULL
+26,5,"Sporty ekstremalne",NULL,NULL
+27,5,"Sporty wodne",NULL,NULL
+28,5,"Sporty towarzyskie",NULL,NULL
+29,5,"Odzież sportowa",NULL,NULL
+30,5,"Sprzęt sportowy",NULL,NULL
+31,5,"Inne",NULL,NULL
+32,6,"Części samochodowe",NULL,NULL
+33,6,"Akcesoria samochodowe",NULL,NULL
+34,6,"Warsztat",NULL,NULL
+35,6,"Motocykle i quady",NULL,NULL
+36,6,"Inne",NULL,NULL
+37,7,"Kosmetyki",NULL,NULL
+38,7,"Pielęgnacja ciała",NULL,NULL
+39,7,"Perfumy",NULL,NULL
+40,7,"Higiena osobista",NULL,NULL
+41,7,"Domowa apteczka",NULL,NULL
+42,7,"Inne",NULL,NULL
+43,8,"Artykuły spożywcze",NULL,NULL
+44,8,"Napoje",NULL,NULL
+45,8,"Środki czystości",NULL,NULL
+46,8,"Artykuły dla zwierząt",NULL,NULL
+47,8,"Inne",NULL,NULL
+48,9,"Gry",NULL,NULL
+49,9,"Książki",NULL,NULL
+50,9,"Instrumenty",NULL,NULL
+51,9,"Muzyka",NULL,NULL
+52,9,"Filmy",NULL,NULL
+53,9,"Inne",NULL,NULL
+54,10,"Artykuły biurowe",NULL,NULL
+55,10,"Meble biurowe",NULL,NULL
+56,10,"Inne",NULL,NULL
+57,11,"Modele i kolekcjonerstwo",NULL,NULL
+58,11,"Rękodzieło",NULL,NULL
+59,11,"Inne",NULL,NULL
+60,12,"Inne",NULL,NULL

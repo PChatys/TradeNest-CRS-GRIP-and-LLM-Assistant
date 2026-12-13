@@ -1,0 +1,5 @@
+pip install spacy wordninja torch
+python -m spacy download en_core_web_sm
+pip install psycopg2-binary pillow requests torch transformers spacy wordninja duckduckgo_search
+python -m spacy download en_core_web_sm
+pip install torch --index-url https://download.pytorch.org/whl/cu121

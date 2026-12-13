@@ -1,0 +1,36 @@
+.sorting-options {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+    position: relative;
+    max-width: 265px;
+    margin: 0 auto;
+}
+
+.sorting-options label {
+    font-size: 13px;
+    color: #b3b3b3;
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    background-color: #222831;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 4px;
+}
+
+.sorting-options select {
+    padding: 5px 10px;
+    font-size: 16px;
+    background-color: #222831;
+    color: #eeeeee;
+    border: 1px solid #eeeeee;
+    border-radius: 5px;
+    height: 40px;
+    width: 100%;
+}
+
+.sorting-options select:focus {
+    outline: none;
+    box-shadow: none;
+}

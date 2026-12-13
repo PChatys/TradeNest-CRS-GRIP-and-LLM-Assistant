@@ -1,0 +1,14 @@
+﻿vendor/
+/MarketPlace_X/vendor/
+MarketPlace_X/node_modules/
+MarketPlace_X/public/build/
+MarketPlace_X/public/hot
+MarketPlace_X/storage/*.key
+MarketPlace_X/storage/logs/*.log
+MarketPlace_X/.env
+MarketPlace_X/ngrok.tgz
+__pycache__/
+*.pyc
+
+*.sql
+MarketPlace_X/generowanie_danych_do_bazy/OLD_SQL/

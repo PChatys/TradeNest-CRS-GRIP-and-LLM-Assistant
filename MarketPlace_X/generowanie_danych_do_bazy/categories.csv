@@ -1,0 +1,300 @@
+"category_id","group_category_id","name","created_at","updated_at"
+1,1,"Smartfony",NULL,NULL
+2,1,"Smartwache",NULL,NULL
+3,1,"Tablety",NULL,NULL
+4,1,"Akcesoria GSM",NULL,NULL
+5,1,"Etui, pokrowce i obudowy",NULL,NULL
+6,1,"Inne",NULL,NULL
+7,2,"Laptopy",NULL,NULL
+8,2,"Części do laptopów",NULL,NULL
+9,2,"Komputery Stacjonarne",NULL,NULL
+10,2,"Podzespoły komputerowe",NULL,NULL
+11,2,"Drukarki i skanery",NULL,NULL
+12,2,"Inne",NULL,NULL
+13,3,"Lodówki",NULL,NULL
+14,3,"Pralki",NULL,NULL
+15,3,"Kuchenki",NULL,NULL
+16,3,"Suszarki do ubrań",NULL,NULL
+17,3,"Odkurzacze",NULL,NULL
+18,3,"Laptopy",NULL,NULL
+19,3,"Laptopy",NULL,NULL
+20,3,"Inne",NULL,NULL
+21,4,"Aparaty cyfrowe",NULL,NULL
+22,4,"Obiektywy",NULL,NULL
+23,4,"Akcesoria fotograficzne",NULL,NULL
+24,4,"Inne",NULL,NULL
+25,5,"Konsole Xbox one",NULL,NULL
+26,5,"Konsole Xbox Series X/S",NULL,NULL
+27,5,"Konsole PlayStation 5",NULL,NULL
+28,5,"Konsole Playstation 4",NULL,NULL
+29,5,"Konsole Nintendo Switch",NULL,NULL
+30,5,"Inne",NULL,NULL
+31,6,"Telewizory",NULL,NULL
+32,6,"Projektory",NULL,NULL
+33,6,"Słuchawki",NULL,NULL
+34,6,"Audio domowe",NULL,NULL
+35,6,"Kino domowe",NULL,NULL
+36,6,"Inne",NULL,NULL
+37,7,"Inne",NULL,NULL
+38,8,"Buty męskie",NULL,NULL
+39,8,"Bielizna Męska",NULL,NULL
+40,8,"T-shirty męskie",NULL,NULL
+41,8,"Bluzy męskie",NULL,NULL
+42,8,"Kurtki męskie",NULL,NULL
+43,8,"Spodnie męskie",NULL,NULL
+44,8,"Czapki męskie",NULL,NULL
+45,8,"Akcesoria męskie",NULL,NULL
+46,8,"Inne",NULL,NULL
+47,9,"Buty damskie",NULL,NULL
+48,9,"Bielizna damska",NULL,NULL
+49,9,"Bluzki damskie",NULL,NULL
+50,9,"Kurtki damskie",NULL,NULL
+51,9,"Spodnie damskie",NULL,NULL
+52,9,"Torebki",NULL,NULL
+53,9,"Biżuteria damska",NULL,NULL
+54,9,"Czapki damskie",NULL,NULL
+55,9,"Akcesoria Damskie",NULL,NULL
+56,9,"Inne",NULL,NULL
+57,10,"Buty dziecięce",NULL,NULL
+58,10,"Odzież niemowlęca",NULL,NULL
+59,10,"Bielizna dziecięca",NULL,NULL
+60,10,"T-shirty dziecięce",NULL,NULL
+61,10,"Czapki dziecięce",NULL,NULL
+62,10,"Kurtki dziecięce",NULL,NULL
+63,10,"Piżamy dziecięce",NULL,NULL
+64,10,"Inne",NULL,NULL
+65,11,"Inne",NULL,NULL
+66,12,"Meble",NULL,NULL
+67,12,"Tekstylia",NULL,NULL
+68,12,"Dekoracje",NULL,NULL
+69,12,"Przybory kuchenne",NULL,NULL
+70,12,"Organizacja i przechowywanie",NULL,NULL
+71,12,"Inne",NULL,NULL
+72,13,"Narzędzia ręczne",NULL,NULL
+73,13,"Narzędzia elektryczne",NULL,NULL
+74,13,"Narzędzia warsztatowe",NULL,NULL
+75,13,"Narzędzia pomiarowe",NULL,NULL
+76,13,"Inne",NULL,NULL
+77,14,"Lampy sufitowe",NULL,NULL
+78,14,"Lampy podłogowe",NULL,NULL
+79,14,"Oświetlenie LED",NULL,NULL
+80,14,"Lampki nocne",NULL,NULL
+81,14,"Reflektory zewnętrzne",NULL,NULL
+82,14,"Inne",NULL,NULL
+83,15,"Rośliny",NULL,NULL
+84,15,"Meble ogrodowe",NULL,NULL
+85,15,"Narzędzia ogrodowe",NULL,NULL
+86,15,"Nawadnianie",NULL,NULL
+87,15,"Altany i pergole",NULL,NULL
+88,15,"Inne",NULL,NULL
+89,16,"Inne",NULL,NULL
+90,17,"Zabawki edukacyjne",NULL,NULL
+91,17,"Klocki i puzzle",NULL,NULL
+92,17,"Lalki i figurki",NULL,NULL
+93,17,"Samochody i pojazdy",NULL,NULL
+94,17,"Zabawki interaktywne",NULL,NULL
+95,17,"Inne",NULL,NULL
+96,18,"Wózki dziecięce",NULL,NULL
+97,18,"Foteliki samochodowe",NULL,NULL
+98,18,"Nosidełka i chusty",NULL,NULL
+99,18,"Akcesoria do wózków",NULL,NULL
+100,18,"Bazy i uchwyty do fotelików",NULL,NULL
+101,18,"Inne",NULL,NULL
+102,19,"Plecaki i tornistry",NULL,NULL
+103,19,"Piórniki i przybory",NULL,NULL
+104,19,"Zeszyty i notesy",NULL,NULL
+105,19,"Akcesoria plastyczne",NULL,NULL
+106,19,"Inne",NULL,NULL
+107,20,"Kosmetyki dziecięce",NULL,NULL
+108,20,"Pieluchy i przewijanie",NULL,NULL
+109,20,"Akcesoria kąpielowe",NULL,NULL
+110,20,"Inne",NULL,NULL
+111,21,"Inne",NULL,NULL
+112,22,"Rowery górskie",NULL,NULL
+113,22,"Rowery miejskie",NULL,NULL
+114,22,"Hulajnogi elektryczne",NULL,NULL
+115,22,"Akcesoria rowerowe",NULL,NULL
+116,22,"Kaski i ochraniacze",NULL,NULL
+117,22,"Inne",NULL,NULL
+118,23,"Namioty",NULL,NULL
+119,23,"Śpiwory",NULL,NULL
+120,23,"Plecaki turystyczne",NULL,NULL
+121,23,"Latarki i oświetlenie",NULL,NULL
+122,23,"Akcesoria do biwakowania",NULL,NULL
+123,23,"Inne",NULL,NULL
+124,24,"Obuwie do biegania",NULL,NULL
+125,24,"Odzież do biegania",NULL,NULL
+126,24,"Pasy biodrowe i plecaki",NULL,NULL
+127,24,"Zegarki sportowe",NULL,NULL
+128,24,"Odblaski i akcesoria bezpieczeństwa",NULL,NULL
+129,24,"Inne",NULL,NULL
+130,25,"Rękawice bokserskie",NULL,NULL
+131,25,"Ochraniacze",NULL,NULL
+132,25,"Kimona i odzież",NULL,NULL
+133,25,"Worki treningowe",NULL,NULL
+134,25,"Akcesoria treningowe",NULL,NULL
+135,25,"Inne",NULL,NULL
+136,26,"Deski snowboardowe",NULL,NULL
+137,26,"Spadochrony",NULL,NULL
+138,26,"Deski surfingowe",NULL,NULL
+139,26,"Ochraniacze i kaski",NULL,NULL
+140,26,"Inne",NULL,NULL
+141,27,"Kajaki i pontony",NULL,NULL
+142,27,"Sprzęt do nurkowania",NULL,NULL
+143,27,"Kamizelki ratunkowe",NULL,NULL
+144,27,"Wiosła i akcesoria",NULL,NULL
+145,27,"Inne",NULL,NULL
+146,28,"Piłki nożne",NULL,NULL
+147,28,"Siatkówka plażowa",NULL,NULL
+148,28,"Badminton",NULL,NULL
+149,28,"Tenis stołowy",NULL,NULL
+150,28,"Inne",NULL,NULL
+151,29,"Koszulki sportowe",NULL,NULL
+152,29,"Spodenki i legginsy",NULL,NULL
+153,29,"Kurtki i bluzy sportowe",NULL,NULL
+154,29,"Stroje kąpielowe",NULL,NULL
+155,29,"Bielizna termoaktywna",NULL,NULL
+156,29,"Inne",NULL,NULL
+157,30,"Hantle i sztangi",NULL,NULL
+158,30,"Bieżnie i rowery stacjonarne",NULL,NULL
+159,30,"Maty do ćwiczeń",NULL,NULL
+160,30,"Skakanki i ekspandery",NULL,NULL
+161,30,"Orbitreki i ergometry",NULL,NULL
+162,30,"Inne",NULL,NULL
+163,31,"Inne",NULL,NULL
+164,32,"Silniki i osprzęt",NULL,NULL
+165,32,"Układ hamulcowy",NULL,NULL
+166,32,"Układ zawieszenia",NULL,NULL
+167,32,"Filtry i oleje",NULL,NULL
+168,32,"Części karoserii",NULL,NULL
+169,32,"Inne",NULL,NULL
+170,33,"Pokrowce na siedzenia",NULL,NULL
+171,33,"Dywaniki samochodowe",NULL,NULL
+172,33,"Systemy nawigacyjne",NULL,NULL
+173,33,"Ładowarki i uchwyty do telefonu",NULL,NULL
+174,33,"Bagażniki dachowe i boxy",NULL,NULL
+175,33,"Inne",NULL,NULL
+176,34,"Podnośniki i lewarki",NULL,NULL
+177,34,"Klucze i narzędzia specjalistyczne",NULL,NULL
+178,34,"Zestawy naprawcze",NULL,NULL
+179,34,"Sprężarki i kompresory",NULL,NULL
+180,34,"Akcesoria do diagnostyki",NULL,NULL
+181,34,"Inne",NULL,NULL
+182,35,"Motocykle",NULL,NULL
+183,35,"Quady",NULL,NULL
+184,35,"Akcesoria motocyklowe",NULL,NULL
+185,35,"Odzież motocyklowa",NULL,NULL
+186,35,"Opony i części zamienne",NULL,NULL
+187,35,"Inne",NULL,NULL
+188,36,"Inne",NULL,NULL
+189,37,"Makijaż twarzy",NULL,NULL
+190,37,"Kosmetyki do oczu",NULL,NULL
+191,37,"Pomadki i błyszczyki",NULL,NULL
+192,37,"Pielęgnacja skóry",NULL,NULL
+193,37,"Kosmetyki do włosów",NULL,NULL
+194,37,"Inne",NULL,NULL
+195,38,"Balsamy do ciała",NULL,NULL
+196,38,"Olejki i masła",NULL,NULL
+197,38,"Peelingi i scruby",NULL,NULL
+198,38,"Kremy do rąk i stóp",NULL,NULL
+199,38,"Żele pod prysznic",NULL,NULL
+200,38,"Inne",NULL,NULL
+201,39,"Perfumy damskie",NULL,NULL
+202,39,"Perfumy męskie",NULL,NULL
+203,39,"Wody toaletowe",NULL,NULL
+204,39,"Zestawy perfum",NULL,NULL
+205,39,"Dezodoranty i mgiełki zapachowe",NULL,NULL
+206,39,"Inne",NULL,NULL
+207,40,"Dezodoranty i antyperspiranty",NULL,NULL
+208,40,"Produkty do higieny jamy ustnej",NULL,NULL
+209,40,"Pielęgnacja włosów (szampony, odżywki)",NULL,NULL
+210,40,"Higiena intymna",NULL,NULL
+211,40,"Golenie i depilacja",NULL,NULL
+212,40,"Inne",NULL,NULL
+213,41,"Środki przeciwbólowe",NULL,NULL
+214,41,"Opatrunki i bandaże",NULL,NULL
+215,41,"Leki na przeziębienie",NULL,NULL
+216,41,"Termometry i ciśnieniomierze",NULL,NULL
+217,41,"Suplementy diety",NULL,NULL
+218,41,"Inne",NULL,NULL
+219,42,"Inne",NULL,NULL
+220,43,"Produkty zbożowe",NULL,NULL
+221,43,"Nabiał ",NULL,NULL
+222,43,"Owoce i warzywa",NULL,NULL
+223,43,"Przekąski i słodycze",NULL,NULL
+224,43,"Konserwy i przetwory",NULL,NULL
+225,43,"Inne",NULL,NULL
+226,44,"Woda i napoje gazowane",NULL,NULL
+227,44,"Soki i nektary",NULL,NULL
+228,44,"Napoje energetyczne",NULL,NULL
+229,44,"Kawa i herbata",NULL,NULL
+230,44,"Inne",NULL,NULL
+231,45,"Płyny do mycia naczyń",NULL,NULL
+232,45,"Proszki i kapsułki do prania",NULL,NULL
+233,45,"Płyny do podłóg i powierzchni",NULL,NULL
+234,45,"Środki do czyszczenia łazienki",NULL,NULL
+235,45,"Środki do mycia okien",NULL,NULL
+236,45,"Inne",NULL,NULL
+237,46,"Karma dla psów",NULL,NULL
+238,46,"Karma dla kotów",NULL,NULL
+239,46,"Akcesoria dla zwierząt",NULL,NULL
+240,46,"Kuwety i żwirki dla kotów",NULL,NULL
+241,46,"Preparaty pielęgnacyjne dla zwierząt",NULL,NULL
+242,46,"Inne",NULL,NULL
+243,47,"Inne",NULL,NULL
+244,48,"Gry planszowe",NULL,NULL
+245,48,"Gry karciane",NULL,NULL
+246,48,"Gry komputerowe",NULL,NULL
+247,48,"Gry Xbox one",NULL,NULL
+248,48,"Gry Xbox Series S/X",NULL,NULL
+249,48,"Gry Playstation 4",NULL,NULL
+250,48,"Gry Playstation 5",NULL,NULL
+251,48,"Inne",NULL,NULL
+252,49,"Literatura piękna",NULL,NULL
+253,49,"Książki naukowe",NULL,NULL
+254,49,"Książki dla dzieci",NULL,NULL
+255,49,"Poradniki i książki kucharskie",NULL,NULL
+256,49,"Powieści kryminalne i thriller",NULL,NULL
+257,49,"Inne",NULL,NULL
+258,50,"Instrumenty strunowe",NULL,NULL
+259,50,"Instrumenty klawiszowe",NULL,NULL
+260,50,"Instrumenty dęte",NULL,NULL
+261,50,"Perkusje i bębny",NULL,NULL
+262,50,"Akcesoria muzyczne",NULL,NULL
+263,50,"Inne",NULL,NULL
+264,51,"Płyty CD",NULL,NULL
+265,51,"Winyle",NULL,NULL
+266,51,"Muzyka cyfrowa",NULL,NULL
+267,51,"Zestawy słuchawkowe i głośniki",NULL,NULL
+268,51,"Akcesoria do instrumentów",NULL,NULL
+269,51,"Inne",NULL,NULL
+270,52,"Filmy DVD/Blu-ray",NULL,NULL
+271,52,"Filmy cyfrowe",NULL,NULL
+272,52,"Akcesoria do oglądania",NULL,NULL
+273,52,"Inne",NULL,NULL
+274,53,"Inne",NULL,NULL
+275,54,"Papier",NULL,NULL
+276,54,"Akcesoria do organizacji",NULL,NULL
+277,54,"Materiały do pisania",NULL,NULL
+278,54,"Sprzęt biurowy",NULL,NULL
+279,54,"Inne",NULL,NULL
+280,55,"Biurka i stoły robocze",NULL,NULL
+281,55,"Krzesła i fotele",NULL,NULL
+282,55,"Meble modułowe",NULL,NULL
+283,55,"Akcesoria do biura",NULL,NULL
+284,55,"Inne",NULL,NULL
+285,56,"Inne",NULL,NULL
+286,57,"Modele do sklejania",NULL,NULL
+287,57,"Modele 3D i zestawy konstrukcyjne",NULL,NULL
+288,57,"Miniatury i figurki",NULL,NULL
+289,57,"Modele architektoniczne",NULL,NULL
+290,57,"Akcesoria do modelarstwa",NULL,NULL
+291,57,"Inne",NULL,NULL
+292,58,"Tkaniny i włóczki",NULL,NULL
+293,58,"Farby i akcesoria malarskie",NULL,NULL
+294,58,"Narzędzia do rzeźbienia i modelowania",NULL,NULL
+295,58,"Kleje i taśmy",NULL,NULL
+296,58,"Dodatki ",NULL,NULL
+297,58,"Inne",NULL,NULL
+298,59,"Inne",NULL,NULL
+299,60,"Inne",NULL,NULL

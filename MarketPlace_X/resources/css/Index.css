@@ -1,0 +1,46 @@
+.index-container {
+    max-width: 1600px;
+    width: 100%;
+    margin: auto;
+    margin-top: 20px;
+}
+
+.NotFound-top {
+    width: 100%;
+    background-color: #222831;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.NotFound-top .logo-image {
+    max-height: 90px;
+    margin: auto;
+}
+
+.NotFound-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 800px;
+    width: 100%;
+    margin: auto;
+    padding: 50px;
+    color: #eeeeee;
+    font-size: 30px;
+    text-align: center;
+}
+
+.NotFound-text {
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.NotFound-center .NotFound-icon {
+    max-height: 100px;
+    height: 100%;
+    margin: auto;
+    color: #dfbb3a;
+}

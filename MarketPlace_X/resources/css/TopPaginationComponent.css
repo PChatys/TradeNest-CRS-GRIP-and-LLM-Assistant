@@ -1,0 +1,33 @@
+.products-page-top .pagination-container {
+    display: flex;
+    align-items: center;
+    color: #eeeeee;
+    height: 40px;
+    margin: auto 0;
+    position: relative;
+    width: fit-content;
+}
+
+.products-page-top .current-page {
+    margin: 0 10px;
+    padding: 5px 5px 5px 10px;
+    border: 1px solid #eeeeee;
+    border-radius: 4px;
+    width: 45px;
+    background-color: transparent;
+}
+
+.products-page-top .total-pages {
+    margin: 0 10px;
+}
+
+.products-page-top .pagination-btn {
+    background: none;
+    border: none;
+    color: #eeeeee;
+    cursor: pointer;
+}
+
+.products-page-top .pagination-btn:disabled {
+    display: none;
+}

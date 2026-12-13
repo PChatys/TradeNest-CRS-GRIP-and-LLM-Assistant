@@ -1,0 +1,44 @@
+/* Modal container - fixed to the screen */
+.modal-container {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Backdrop styling */
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(31, 41, 55, 0.5); /* Semi-transparent background */
+    backdrop-filter: blur(10px); /* Blurred background */
+}
+
+/* Modal content styling */
+.modal-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 1.5rem;
+}
+
+/* Modal panel styling */
+.modal-panel {
+    width: 100%;
+    max-width: 600px;
+    padding: 2rem;
+    background: #222831;
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    position: relative;
+    color: #eeeeee;
+    z-index: 10;
+}
+
+/* Optional: Prevent body scrolling when modal is open */
+body.modal-open {
+    overflow: hidden;
+}

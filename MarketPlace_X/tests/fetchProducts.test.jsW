@@ -1,0 +1,182 @@
+import React, { useState, useEffect } from "react";
+import {
+    render,
+    screen,
+    act,
+    waitFor,
+    fireEvent,
+} from "@testing-library/react";
+import fetchProducts from "./fetchProducts"; // Ścieżka do Twojej funkcji fetchProducts
+
+// Mocking fetch
+global.fetch = require("jest-fetch-mock");
+
+// Funkcja flushPromises, która czeka na zakończenie obietnic
+const flushPromises = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+// Prosty komponent testowy
+const TestComponent = ({
+    setProducts,
+    setPagination,
+    setLoading,
+    setError,
+    products, // przekazywanie jako props
+}) => {
+    const [page, setPage] = useState(1);
+    const [search, setSearch] = useState("");
+    const [categoryId, setCategoryId] = useState("");
+
+    useEffect(() => {
+        fetchProducts(
+            setProducts,
+            setPagination,
+            setLoading,
+            setError,
+            page,
+            categoryId,
+            search,
+            "default"
+        );
+    }, [page, categoryId, search]);
+
+    return (
+        <div>
+            <button onClick={() => setPage(2)}>Next Page</button>
+            <button onClick={() => setSearch("Product")}>Search</button>
+            <button onClick={() => setCategoryId(123)}>Set Category</button>
+            <div>
+                {products?.map((product) => (
+                    <div key={product.id}>{product.name}</div>
+                ))}
+            </div>
+        </div>
+    );
+};
+
+describe("fetchProducts", () => {
+    beforeEach(() => {
+        fetch.resetMocks();
+    });
+
+    it("should fetch products with default parameters", async () => {
+        const mockResponse = {
+            data: [
+                { id: 1, name: "Product 1" },
+                { id: 2, name: "Product 2" },
+            ],
+            current_page: 1,
+            last_page: 2,
+            total: 5,
+        };
+        fetch.mockResponseOnce(JSON.stringify(mockResponse));
+
+        const setProducts = jest.fn();
+        const setPagination = jest.fn();
+        const setLoading = jest.fn();
+        const setError = jest.fn();
+
+        await act(async () => {
+            render(
+                <TestComponent
+                    setProducts={setProducts}
+                    setPagination={setPagination}
+                    setLoading={setLoading}
+                    setError={setError}
+                />
+            );
+        });
+
+        // Sprawdzamy, czy zapytanie zawiera tylko `page` i `filter_type`
+        expect(fetch).toHaveBeenCalledWith(
+            "/api/products/filter?page=1&filter_type=default"
+        );
+
+        expect(setProducts).toHaveBeenCalledWith(mockResponse.data);
+        expect(setPagination).toHaveBeenCalledWith({
+            current_page: mockResponse.current_page,
+            last_page: mockResponse.last_page,
+            total: mockResponse.total,
+        });
+        expect(setLoading).toHaveBeenCalledWith(false);
+        expect(setError).toHaveBeenCalledWith("");
+    });
+
+    test("should fetch products with category ID and search phrase", async () => {
+        const mockResponse = {
+            data: [
+                { id: 3, name: "Product 3" },
+                { id: 4, name: "Product 4" },
+            ],
+            current_page: 1,
+            last_page: 2,
+            total: 10,
+        };
+        fetch.mockResponseOnce(JSON.stringify(mockResponse));
+
+        const setProducts = jest.fn();
+        const setPagination = jest.fn();
+        const setLoading = jest.fn();
+        const setError = jest.fn();
+
+        await act(async () => {
+            render(
+                <TestComponent
+                    setProducts={setProducts}
+                    setPagination={setPagination}
+                    setLoading={setLoading}
+                    setError={setError}
+                />
+            );
+        });
+
+        fireEvent.click(screen.getByText("Set Category"));
+        fireEvent.click(screen.getByText("Search"));
+
+        expect(fetch).toHaveBeenCalledWith(
+            "/api/products/filter?page=1&filter_type=default&main_category_id=123&search_phrase=Product"
+        );
+
+        expect(setProducts).toHaveBeenCalledWith(mockResponse.data);
+        expect(setPagination).toHaveBeenCalledWith({
+            current_page: mockResponse.current_page,
+            last_page: mockResponse.last_page,
+            total: mockResponse.total,
+        });
+    });
+
+    it("should render the correct content based on fetched data", async () => {
+        const mockResponse = {
+            data: [
+                { id: 1, name: "Product 1" },
+                { id: 2, name: "Product 2" },
+            ],
+            current_page: 1,
+            last_page: 2,
+            total: 5,
+        };
+        fetch.mockResponseOnce(JSON.stringify(mockResponse));
+
+        const setProducts = jest.fn();
+        const setPagination = jest.fn();
+        const setLoading = jest.fn();
+        const setError = jest.fn();
+
+        await act(async () => {
+            render(
+                <TestComponent
+                    setProducts={setProducts}
+                    setPagination={setPagination}
+                    setLoading={setLoading}
+                    setError={setError}
+                    products={mockResponse.data} // Przekazanie danych jako props
+                />
+            );
+        });
+
+        // Poczekaj na aktualizację DOM i sprawdź, czy produkty są wyrenderowane
+        await waitFor(() => {
+            expect(screen.getByText("Product 1")).toBeInTheDocument();
+            expect(screen.getByText("Product 2")).toBeInTheDocument();
+        });
+    });
+});

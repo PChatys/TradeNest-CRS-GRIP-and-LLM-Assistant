@@ -1,0 +1,234 @@
+/* ---------------------- ProductsNav ---------------------- */
+.products-nav-container {
+    background-color: #222831;
+    border-bottom: 1px solid #393e46;
+    padding-top: 10px;
+}
+
+.products-nav-container.fi {
+    padding-top: 67px;
+}
+.products-nav {
+    display: flex;
+    max-width: 1200px;
+    width: 100%;
+    margin: auto;
+    justify-content: space-between;
+    border-top: 1px solid #393e46;
+    vertical-align: middle;
+}
+
+@media (max-width: 768px) {
+    .products-nav-container.fi {
+        padding-top: 113px;
+    }
+}
+
+/* ---------------------- CategoryFilter ---------------------- */
+.category-filter {
+    width: 150px;
+}
+
+.category-select-button {
+    padding: 12px 30px;
+    background-color: #222831;
+    color: #eeeeee;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    position: relative;
+}
+
+.category-select-button::after {
+    content: "";
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 6px solid #eeeeee;
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: transform 0.3s;
+}
+
+.category-select-button.open::after {
+    border-top: none;
+    border-bottom: 5px solid #eeeeee;
+}
+
+/* ---------------------- CategoryContainer ---------------------- */
+.category-container {
+    position: absolute;
+    top: 124px;
+    background-color: #222831;
+    color: #eeeeee;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-bottom-right-radius: 9px;
+    border-bottom-left-radius: 9px;
+    border-bottom: 1px solid #393e46;
+    border-left: 1px solid #393e46;
+    border-right: 1px solid #393e46;
+    padding: 15px;
+    z-index: 10;
+    height: 420px;
+}
+
+.category-grid {
+    display: flex;
+    gap: 1rem;
+}
+
+.close-button {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: none;
+    border: none;
+    color: #eeeeee;
+    width: 30px;
+    height: 30px;
+    font-size: 28px;
+    cursor: pointer;
+    display: none;
+}
+
+.main-category-list {
+    list-style: none;
+    padding: 0;
+    width: 200px;
+    border-right: 1px solid #393e46;
+}
+
+.main-category-item {
+    padding: 5px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    font-size: 14px;
+    border-left: 4px solid transparent;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.main-category-item.selected,
+.main-category-item:hover {
+    background-color: #f0f0f042;
+    border-left: 4px solid #baa83e;
+}
+
+.group-category-list {
+    height: 400px;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.group-category-list::-webkit-scrollbar {
+    display: none;
+}
+
+.group-category-item {
+    width: 150px;
+}
+
+.group-category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* Adjust as needed */
+    gap: 1rem;
+}
+
+.group-category-item h3 {
+    margin-bottom: 0.5rem;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.group-category-item h3:hover {
+    color: #eeeeeec6;
+}
+
+.subcategory-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.subcategory-list li {
+    cursor: pointer;
+    padding: 5px;
+    border: 1px solid transparent;
+    font-size: 12px;
+    color: #eeeeeec6;
+    border-left: 4px solid transparent;
+}
+
+.subcategory-list li:hover {
+    background-color: #f0f0f042;
+    border-left: 4px solid #baa83e;
+}
+
+.expand-button {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .category-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1000;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+        overflow-y: auto;
+        padding: 15px;
+    }
+
+    .category-grid {
+        padding-top: 25px;
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .main-category-list {
+        width: 100%;
+        border-right: none;
+        margin-bottom: 1rem;
+    }
+
+    .group-category-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5rem;
+    }
+
+    .group-category-item {
+        width: 100%;
+    }
+
+    .category-select-button {
+        width: 100%;
+        font-size: 18px;
+    }
+
+    .group-category-list {
+        height: auto;
+        border-top: 1px solid #393e46;
+        padding-top: 10px;
+    }
+
+    .expand-button {
+        display: block;
+        height: 100%;
+        font-size: 20px;
+    }
+
+    .close-button {
+        display: block;
+    }
+}
