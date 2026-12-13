@@ -24,6 +24,8 @@ The system addresses information overload in e-commerce by combining a proprieta
 
 ## GRIP Recommendation Engine Architecture
 
+> **Implementation:** The GRIP algorithm is implemented in [`Hybrid_Recommender.py`](Hybrid_Recommender.py) (`HybridRecommender` class).
+
 **GRIP** (*Graph-based Representational Item-based Profile-driven*) is a proprietary hybrid algorithm built on a **late fusion** architecture. The system aggregates interaction signals from PostgreSQL (weights: *purchase = 5.0*, *favorite = 3.0*, *rating = 1.0–5.0*) into an optimized **CSR sparse matrix (`scipy.sparse.csr_matrix`)** and runs four specialized predictive modules in parallel:
 
 1. **Item-Based Collaborative Filtering (IBCF):** Computes local item-to-item similarities using vectorized cosine similarity (`scikit-learn`).
@@ -93,6 +95,18 @@ To simulate a realistic Polish marketplace environment (based on the *E-commerce
 - **Backend & Database:** Python 3, Flask, Flask-CORS, PostgreSQL (`psycopg2`)
 - **Machine Learning & Graphs:** Scikit-Learn, SciPy, NetworkX, Pandas, NumPy, PyTorch
 - **NLP, LLM & Computer Vision:** GroqCloud API (OpenAI SDK), Hugging Face Transformers (CLIP), spaCy, WordNinja, Ollama (Llama 3), Pillow
+
+---
+
+## Repository Structure
+
+- [`Hybrid_Recommender.py`](Hybrid_Recommender.py) – Core implementation of the **GRIP** hybrid recommendation engine (`HybridRecommender` class), including evaluation metrics and Top-N inference.
+- [`app.py`](app.py) – Main Flask REST API microservice integrating the GRIP engine (`/api/recommend/<user_id>`) and the LLM Conversational Assistant (`/api/chat`).
+- [`recommender_api.py`](recommender_api.py) – Standalone Flask API serving only the GRIP recommendation engine.
+- [`bot_config.py`](bot_config.py) – System prompt and Tool Calling function schemas for the LLM assistant.
+- [`database.py`](database.py) – Parameterized PostgreSQL queries for order status lookup and product search.
+- [`new_import_and_api_Ai_photo_generate.py`](new_import_and_api_Ai_photo_generate.py) – Cascading ETL pipeline and CLIP-based product image validation.
+- [`test_chatbot.py`](test_chatbot.py) – Automated functional and latency test suite (scenarios T01–T05).
 
 ---
 
